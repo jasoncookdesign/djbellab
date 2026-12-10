@@ -84,7 +84,7 @@ The press page is a stub. The envisioned end state is a full press kit. Items st
     <strong>Event Name</strong>
     <span>Venue or event context</span>
   </div>
-  <span class="event-city">City</span>
+  <span class="event-city">City, ST</span>
   <a class="event-link" href="...">CTA</a>
 </li>
 ```
