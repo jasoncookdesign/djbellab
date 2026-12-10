@@ -4,7 +4,8 @@
   var SELECTORS = [
     '.cinema-tile img',
     '.gallery-feature img',
-    '.gallery-tile img'
+    '.gallery-tile img',
+    '.show-flyer img'
   ];
 
   var images = [];
@@ -14,12 +15,12 @@
   var lastFocused = null;
 
   function getCardTargetLink(card) {
-    if (card.matches('.event-row li')) return card.querySelector('.event-link[href]');
+    if (card.matches('.shows-upcoming .show')) return card.querySelector('.event-link[href]');
     return card.querySelector('.card-cta[href]');
   }
 
   function initHotCards() {
-    var hotCards = Array.from(document.querySelectorAll('.release-card, .mix-card, .release-index-card, .mixtape-item, .event-row li'));
+    var hotCards = Array.from(document.querySelectorAll('.release-card, .mix-card, .release-index-card, .mixtape-item, .shows-upcoming .show'));
 
     hotCards.forEach(function (card) {
       var targetLink = getCardTargetLink(card);

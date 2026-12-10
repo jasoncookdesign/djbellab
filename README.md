@@ -11,7 +11,7 @@ This repository contains the public website for BELLA~B. It is a static site dep
 
 - HTML5 (multi-page static site)
 - Single stylesheet: `styles.css`
-- Vanilla JavaScript: `lightbox.js`
+- Vanilla JavaScript: `lightbox.js`, `calendar.js`
 - Google Fonts: Manrope, Space Grotesk
 - GitHub Pages hosting + custom domain via `CNAME`
 
@@ -26,11 +26,13 @@ There is no build step, package manager, or framework.
 |- mixtapes.html         # Mixtape spotlight and selected set archive
 |- gallery.html          # Full gallery with lightbox-enabled images
 |- press.html            # Press/recognition profile and media reference
+|- calendar.js           # Moves past-dated shows from Upcoming to Past shows
 |- lightbox.js           # Gallery lightbox + clickable card behavior on homepage cards
 |- styles.css            # Global styles for all pages
 |- CNAME                 # Custom domain config for GitHub Pages
 `- assets/
    |- gallery/           # Gallery and hero images
+   |- flyers/            # Event flyers for the calendar
    |- images/mixtapes/   # Mixtape artwork
    |- releases/          # Release artwork
    |- icons/site/        # Favicon/site icon set + webmanifest
@@ -75,17 +77,24 @@ The press page is a stub. The envisioned end state is a full press kit. Items st
 ### 3. Update Calendar
 
 - Homepage calendar lives in `index.html` (`#calendar`).
-- Each row uses this pattern:
+- Add new shows to the `.shows-upcoming` list, soonest first.
+- `calendar.js` moves a show to Past shows the day after its `datetime`, going by the visitor's clock. No republish is needed.
+- Past shows appear as a poster grid, newest first. Their details and links stay in the markup but are not displayed.
+- Put flyer images in `assets/flyers/`, named by date (`YYYY-MM-DD.jpg`), about 1080px wide at most. Set the same path in `--art` and `img src`.
+- Each show uses this pattern:
 
 ```html
-<li>
-  <time datetime="YYYY-MM-DD">Month D</time>
-  <div class="event-main">
-    <strong>Event Name</strong>
-    <span>Venue or event context</span>
+<li class="show">
+  <figure class="show-flyer" style="--art: url('assets/flyers/YYYY-MM-DD.jpg')" data-no-card-nav role="button" aria-label="View larger: Event Name flyer">
+    <img src="assets/flyers/YYYY-MM-DD.jpg" alt="Event Name flyer" />
+  </figure>
+  <div class="show-body">
+    <time datetime="YYYY-MM-DD">Fri · Mon D</time>
+    <h4>Event Name</h4>
+    <p class="show-place">Venue<span>City, ST</span></p>
+    <p class="show-detail">Time · Age limit · Price</p>
+    <a class="event-link" href="..." target="_blank" rel="noopener noreferrer">Get tickets</a>
   </div>
-  <span class="event-city">City, ST</span>
-  <a class="event-link" href="...">CTA</a>
 </li>
 ```
 
